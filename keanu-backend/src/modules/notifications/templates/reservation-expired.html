@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{> head}}
+  <title>Keanu Residences - Reservation Expired</title>
+  <style>
+    .hero { background-color: #faf7f2; padding: 48px 48px 36px; text-align: center; }
+    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 300; color: #1a1814; letter-spacing: 0.04em; line-height: 1.15; margin-top: 4px; }
+    .hero-title em { font-style: italic; color: #a05050; }
+    .hero-sub { font-size: 11px; letter-spacing: 0.3em; color: #b4945a; text-transform: uppercase; margin-top: 14px; }
+    .info-band { background: #ffffff; padding: 36px 48px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ede8de; }
+    .info-item { text-align: center; flex: 1; }
+    .info-item + .info-item { border-left: 1px solid #e8e0d0; }
+    .info-item-label { font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase; color: #b4945a; margin-bottom: 6px; }
+    .info-item-value { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: #1a1814; letter-spacing: 0.04em; }
+    .info-item-value.expired { color: #a05050; }
+    .body { padding: 48px 48px 40px; background-color: #faf7f2; }
+    .body-greeting { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; color: #1a1814; margin-bottom: 16px; }
+    .body-text { font-size: 14px; line-height: 1.85; color: #5a5550; margin-bottom: 36px; }
+    .id-container { text-align: center; margin: 8px 0 40px; }
+    .id-label { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: #9a8f80; margin-bottom: 12px; }
+    .id-box { display: inline-block; border: 1px solid #ddd0c8; background: #fff; padding: 16px 56px; position: relative; }
+    .id-code { font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 400; letter-spacing: 0.2em; color: #1a1814; }
+    .expired-badge { position: absolute; top: -10px; right: -10px; background: #a05050; color: #ffffff; font-size: 8px; text-transform: uppercase; padding: 3px 8px; letter-spacing: 0.1em; border-radius: 2px; }
+    .section-label { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: #b4945a; margin-bottom: 16px; }
+    .details-table { width: 100%; border-collapse: collapse; margin-bottom: 40px; }
+    .details-table tr { border-bottom: 1px solid #ede8de; }
+    .details-table td { padding: 13px 0; font-size: 13px; }
+    .details-table td.lbl { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #9a8f80; width: 42%; }
+    .details-table td.val { color: #1a1814; text-align: right; font-weight: 400; }
+    .notice { border-left: 2px solid #b4945a; padding: 16px 20px; background: rgba(180,148,90,0.06); margin-bottom: 36px; }
+  </style>
+</head>
+<body>
+<div class="email-wrapper">
+  {{> header}}
+  <div class="info-band">
+    <div class="info-item">
+      <p class="info-item-label">Property</p>
+      <p class="info-item-value">{{villaName}}</p>
+    </div>
+    <div class="info-item">
+      <p class="info-item-label">Reservation ID</p>
+      <p class="info-item-value expired">{{reservationId}}</p>
+    </div>
+    <div class="info-item">
+      <p class="info-item-label">Status</p>
+      <p class="info-item-value" style="color:#a05050;">Expired</p>
+    </div>
+  </div>
+  <div class="body">
+    <p class="body-greeting">{{greeting}}</p>
+    <p class="body-text">
+      Unfortunately, your reservation for <strong>{{villaName}}</strong> has
+      expired as the deposit payment was not completed within the required time window.
+      The residence is now available again to other buyers.
+    </p>
+    <div class="id-container">
+      <p class="id-label">Reservation Reference</p>
+      <div class="id-box">
+        <div class="id-code">{{reservationId}}</div>
+        <div class="expired-badge">Expired</div>
+      </div>
+    </div>
+    <p class="section-label">Reservation Summary</p>
+    <table class="details-table">
+      <tr><td class="lbl">Property</td><td class="val">{{villaName}}</td></tr>
+      <tr><td class="lbl">Reserved On</td><td class="val">{{reservedOn}}</td></tr>
+      <tr><td class="lbl">Expired On</td><td class="val" style="color:#a05050;">{{expiredOn}}</td></tr>
+    </table>
+    <div class="notice">
+      <p>
+        <strong>Still interested?</strong> If you'd like to re-secure this residence or
+        explore other available residences, our private advisor is ready to assist you.
+        Residences move quickly &mdash; reach out and we'll do our best to help.
+      </p>
+    </div>
+    <div class="cta-wrap" style="text-align: center; display: flex; gap: 12px; flex-direction: column; align-items: center;">
+      <a href="{{frontendUrl}}/explore"
+         style="display:inline-block; width:320px; padding:16px 36px; background-color:#1a1814; color:#f0e8d6; text-decoration:none; font-family:'Inter',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.22em; text-transform:uppercase; text-align:center; mso-padding-alt:0; box-sizing:border-box;">
+        Explore Available Residences
+      </a>
+      <a href="{{whatsappUrl}}"
+         style="display:inline-block; width:320px; padding:16px 36px; background-color:transparent; color:#1a1814; text-decoration:none; border:1px solid #d4c4a0; font-family:'Inter',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.22em; text-transform:uppercase; text-align:center; mso-padding-alt:0; box-sizing:border-box;">
+        Contact Us on WhatsApp
+      </a>
+    </div>
+  </div>
+  {{> footer}}
+</div>
+</body>
+</html>

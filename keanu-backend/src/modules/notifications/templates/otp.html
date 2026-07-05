@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{> head}}
+  <title>Keanu Residences - {{#if isPasswordReset}}Reset Your Password{{else}}Verify Your Code{{/if}}</title>
+  <!-- Pseudo-elements style block kept as progressive enhancement for email clients that support it -->
+  <style>
+    .otp-box::before,
+    .otp-box::after {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-color: #b4945a;
+      border-style: solid;
+    }
+
+    .otp-box::before {
+      top: -1px; left: -1px;
+      border-width: 1px 0 0 1px;
+    }
+
+    .otp-box::after {
+      bottom: -1px; right: -1px;
+      border-width: 0 1px 1px 0;
+    }
+
+    /* Mobile: keep the 6-digit OTP on a single line */
+    @media only screen and (max-width: 600px) {
+      .body { padding: 40px 20px !important; }
+      .otp-box {
+        width: 100% !important;
+        max-width: 320px !important;
+        padding: 20px 12px !important;
+      }
+      .otp-code {
+        font-size: 30px !important;
+        letter-spacing: 0.18em !important;
+      }
+    }
+  </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f5f0e8;">
+
+<div class="email-wrapper" style="max-width: 600px; margin: 0 auto; background-color: #faf7f2; margin-top: 0; padding-top: 0;">{{> header}}
+
+  <!-- Body -->
+  <div class="body" style="padding: 56px 48px; background-color: #faf7f2;">
+
+    <p class="greeting" style="font-family: 'Cormorant Garamond', serif; font-size: 13px; font-weight: 400; letter-spacing: 0.25em; color: #b4945a; text-transform: uppercase; margin: 0 0 14px 0;">Security Verification</p>
+
+    <p class="body-text" style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.8; color: #5a5550; margin: 0 0 40px 0;">
+      {{#if userName}}Hello {{userName}},{{else}}Dear Valued Guest,{{/if}}<br><br>
+      We received a request to verify your identity for your Keanu Residences account.
+      Please use the code below to complete your verification. This code is
+      strictly confidential and intended for your use only.
+    </p>
+
+    <!-- OTP -->
+    <div class="otp-container" style="text-align: center; margin: 40px 0;">
+      <p class="otp-label" style="font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: #b4945a; margin: 0 0 16px 0;">Your verification code</p>
+      <div class="otp-box" style="display: inline-block; border: 1px solid #d4c4a0; background-color: #ffffff; padding: 18px 80px; position: relative; width: 360px; max-width: 100%; text-align: center; box-sizing: border-box;">
+        <div class="otp-code" style="font-family: 'Inter', sans-serif; font-size: 42px; font-weight: 400; letter-spacing: 0.25em; color: #1a1814; white-space: nowrap;">{{otpCode}}</div>
+      </div>
+      <p class="otp-expiry" style="font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.1em; color: #9a8f80; margin: 18px 0 0 0;">This code expires in <strong style="color: #b4945a; font-weight: 500;">2 minutes</strong></p>
+    </div>
+
+    <div class="notice" style="border-left: 2px solid #b4945a; padding: 16px 20px; background-color: rgba(180,148,90,0.06); margin: 36px 0;">
+      <p style="font-family: 'Inter', sans-serif; font-size: 13px; line-height: 1.7; color: #6a6358; margin: 0;">
+        <strong style="color: #1a1814; font-weight: 500;">Did not request this?</strong> If you did not initiate this request,
+        please disregard this email and ensure your account password remains secure.
+        Contact our private advisor immediately at
+        <a href="mailto:security@keanuresidences.com" style="color:#b4945a; text-decoration:none;">security@keanuresidences.com</a>.
+      </p>
+    </div>
+
+    <p class="body-text" style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.8; color: #5a5550; margin: 0;">
+      For any assistance, our dedicated private advisor is available around the clock
+      to ensure your experience with Keanu Residences remains seamless and exceptional.
+    </p>
+
+  </div>
+
+  {{> footer}}
+
+</div>
+
+</body>
+</html>

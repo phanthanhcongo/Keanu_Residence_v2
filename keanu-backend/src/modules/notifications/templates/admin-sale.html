@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{> head}}
+  <title>Keanu Residences - Sales Alert</title>
+  <style>
+    .hero { background-color: #faf7f2; padding: 44px 48px 32px; text-align: center; }
+    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 300; color: #1a1814; letter-spacing: 0.04em; line-height: 1.15; margin-top: 4px; }
+    .hero-title em { font-style: italic; color: #b4945a; }
+    .alert-badge { display: inline-block; margin-top: 14px; background: rgba(180,148,90,0.1); border: 1px solid rgba(180,148,90,0.4); color: #8a7355; font-size: 10px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; padding: 5px 16px; border-radius: 20px; }
+    .summary-band { background: #ffffff; border-bottom: 1px solid #ede8de; padding: 0; }
+    .summary-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .summary-cell { width: 33.333%; text-align: center; vertical-align: middle; padding: 32px 16px; }
+    .summary-cell + .summary-cell { border-left: 1px solid #e8e0d0; }
+    .summary-label { font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase; color: #b4945a; margin-bottom: 6px; }
+    .summary-value { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: #1a1814; letter-spacing: 0.04em; }
+    .summary-value.highlight { color: #1a1814; font-size: 22px; font-weight: 600; }
+    .body { padding: 44px 48px 40px; background-color: #faf7f2; }
+    .body-intro { font-size: 14px; line-height: 1.85; color: #5a5550; margin-bottom: 32px; }
+    .section-label { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: #b4945a; margin-bottom: 14px; }
+    .details-table { width: 100%; border-collapse: collapse; margin-bottom: 32px; }
+    .details-table tr { border-bottom: 1px solid #ede8de; }
+    .details-table tr:last-child { border-bottom: none; }
+    .details-table td { padding: 12px 0; font-size: 13px; }
+    .details-table td.lbl { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #9a8f80; width: 42%; }
+    .details-table td.val { color: #1a1814; text-align: right; font-weight: 400; }
+    .id-container { text-align: center; margin: 8px 0 32px; }
+    .id-label { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: #9a8f80; margin-bottom: 12px; }
+    .id-box { display: inline-block; border: 1px solid #d4c4a0; background: #fff; padding: 14px 48px; position: relative; }
+    .id-code { font-family: 'Inter', sans-serif; font-size: 17px; font-weight: 500; letter-spacing: 0.18em; color: #1a1814; }
+    .notice { border-left: 2px solid #b4945a; padding: 16px 20px; background: rgba(180,148,90,0.06); margin-bottom: 0; }
+    .notice p { font-size: 13px; line-height: 1.75; color: #6a6358; }
+    .notice strong { color: #1a1814; font-weight: 500; }
+  </style>
+</head>
+<body>
+<div class="email-wrapper">
+  {{> header}}
+  <div class="summary-band">
+    <table role="presentation" class="summary-table" width="100%" cellpadding="0" cellspacing="0" border="0">
+      <tr>
+        <td class="summary-cell">
+          <p class="summary-label">Property</p>
+          <p class="summary-value">{{villaName}}</p>
+        </td>
+        <td class="summary-cell">
+          <p class="summary-label">Amount</p>
+          <p class="summary-value highlight">{{orderValue}}</p>
+        </td>
+        <td class="summary-cell">
+          <p class="summary-label">Method</p>
+          <p class="summary-value">{{paymentMethod}}</p>
+        </td>
+      </tr>
+    </table>
+  </div>
+  <div class="body">
+    <p class="body-intro">
+      A new reservation has been processed through the Keanu Residences platform.
+      Please review the transaction details below.
+    </p>
+    <p class="section-label">Customer Information</p>
+    <table class="details-table">
+      <tr><td class="lbl">Full Name</td><td class="val">{{customerName}}</td></tr>
+      <tr><td class="lbl">Email Address</td><td class="val">{{customerEmail}}</td></tr>
+      <tr><td class="lbl">Phone Number</td><td class="val">{{customerPhone}}</td></tr>
+      <tr><td class="lbl">Platform User ID</td><td class="val">{{userId}}</td></tr>
+    </table>
+    <p class="section-label">Transaction Details</p>
+    <table class="details-table">
+      <tr><td class="lbl">Property Residence</td><td class="val">{{villaName}}</td></tr>
+      <tr><td class="lbl">Processed At</td><td class="val">{{now}}</td></tr>
+      <tr><td class="lbl">Payment Method</td><td class="val">{{paymentMethod}}</td></tr>
+      <tr><td class="lbl">Total Value</td><td class="val" style="color:#b4945a; font-weight:500;">{{orderValue}}</td></tr>
+    </table>
+    <div class="id-container">
+      <p class="id-label">Payment ID</p>
+      <div class="id-box">
+        <div class="id-code">{{paymentTransactionId}}</div>
+      </div>
+    </div>
+    <div class="notice">
+      <p>
+        <strong>Internal Notice:</strong> This reservation hold is valid for 48 hours.
+        Ensure the sales team follows up with the onboarding documentation.
+        Reservation ID: <strong>{{reservationId}}</strong>
+      </p>
+    </div>
+  </div>
+  {{> footer}}
+</div>
+</body>
+</html>

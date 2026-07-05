@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Keanu Residences – Verify Your Code</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #f5f0e8;
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      color: #2c2a26;
+    }
+
+    .email-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #faf7f2;
+    }
+
+    .header {
+      background-color: #1a1814;
+      padding: 48px 48px 36px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(180,148,90,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(180,148,90,0.08) 0%, transparent 60%);
+    }
+
+    .header-inner { position: relative; z-index: 1; }
+
+    .logo-line {
+      width: 48px;
+      height: 1px;
+      background: #b4945a;
+      display: inline-block;
+      vertical-align: middle;
+      margin: 0 14px;
+    }
+
+    .logo-emblem {
+      display: inline-block;
+      vertical-align: middle;
+      width: 36px;
+      height: 36px;
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      color: #f0e8d6;
+      text-transform: uppercase;
+      margin-top: 16px;
+      display: block;
+    }
+
+    .brand-sub {
+      font-family: 'Jost', sans-serif;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.35em;
+      color: #b4945a;
+      text-transform: uppercase;
+      display: block;
+      margin-top: 6px;
+    }
+
+    .divider {
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #b4945a 30%, #d4af72 50%, #b4945a 70%, transparent);
+    }
+
+    .body {
+      padding: 56px 48px;
+      background-color: #faf7f2;
+    }
+
+    .greeting {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      color: #b4945a;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 300;
+      line-height: 1.2;
+      color: #1a1814;
+      margin-bottom: 24px;
+    }
+
+    .headline em {
+      font-style: italic;
+      font-weight: 300;
+      color: #8a7355;
+    }
+
+    .body-text {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #5a5550;
+      margin-bottom: 40px;
+    }
+
+    .otp-container {
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    .otp-label {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #b4945a;
+      margin-bottom: 16px;
+    }
+
+    .otp-box {
+      display: inline-block;
+      border: 1px solid #d4c4a0;
+      background: #fff;
+      padding: 18px 80px;
+      position: relative;
+      width: 360px;
+      text-align: center;
+    }
+
+    .otp-box::before,
+    .otp-box::after {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-color: #b4945a;
+      border-style: solid;
+    }
+
+    .otp-box::before {
+      top: -1px; left: -1px;
+      border-width: 2px 0 0 2px;
+    }
+
+    .otp-box::after {
+      bottom: -1px; right: -1px;
+      border-width: 0 2px 2px 0;
+    }
+
+    .otp-code {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: #1a1814;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-feature-settings: "tnum", "lnum";
+      font-feature-settings: "tnum", "lnum";
+    }
+
+    .otp-expiry {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: #9a8f80;
+      margin-top: 18px;
+    }
+
+    .otp-expiry strong {
+      color: #b4945a;
+      font-weight: 500;
+    }
+
+    .notice {
+      border-left: 2px solid #b4945a;
+      padding: 16px 20px;
+      background: rgba(180,148,90,0.06);
+      margin: 36px 0;
+    }
+
+    .notice p {
+      font-size: 13px;
+      line-height: 1.7;
+      color: #6a6358;
+    }
+
+    .notice strong {
+      color: #1a1814;
+      font-weight: 500;
+    }
+
+    .footer {
+      background-color: #1a1814;
+      padding: 36px 48px;
+      text-align: center;
+    }
+
+    .footer-divider {
+      width: 40px;
+      height: 1px;
+      background: #b4945a;
+      margin: 0 auto 24px;
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      letter-spacing: 0.2em;
+      color: #c8b88a;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .footer-text {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: #6a6358;
+      line-height: 1.8;
+    }
+
+    .footer-text a {
+      color: #b4945a;
+      text-decoration: none;
+    }
+
+    .footer-links {
+      margin-top: 16px;
+    }
+
+    .footer-links a {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #6a6358;
+      text-decoration: none;
+      margin: 0 12px;
+    }
+
+
+    /* === MOBILE RESPONSIVE INJECTIONS === */
+    @media only screen and (max-width: 600px) {
+      .email-wrapper { width: 100% !important; } /* DO NOT override max-width or margin: 0 auto! */
+      .header, .body, .footer { padding: 30px 20px !important; }
+      .headline { font-size: 28px !important; line-height: 1.3 !important; }
+      .headline-small { font-size: 22px !important; }
+      .otp-box { width: 100% !important; padding: 20px !important; box-sizing: border-box !important; }
+      .otp-code { font-size: 36px !important; letter-spacing: 0.15em !important; }
+      .detail-box, .action-box, .status-box { padding: 20px !important; }
+      .two-col, .two-col-container { display: block !important; width: 100% !important; }
+      .col, .col-left, .col-right { display: block !important; width: 100% !important; padding: 0 !important; margin-bottom: 20px !important; }
+      .info-grid { display: block !important; }
+      .info-item { display: block !important; width: 100% !important; margin-bottom: 15px !important; }
+      .button { display: block !important; width: 100% !important; text-align: center !important; }
+      .contact-grid { display: block !important; }
+      .contact-item { display: block !important; width: 100% !important; margin-bottom: 20px !important; border: none !important; padding: 0 !important; }
+      .property-img { height: auto !important; max-width: 100% !important; }
+      table.steps { width: 100% !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="email-wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-inner">
+      <span class="brand-name">Keanu Residences</span>
+      <span class="brand-sub">Luxury Private Retreats</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Body -->
+  <div class="body">
+
+    <p class="greeting">Security Verification</p>
+
+    <h1 class="headline">Your <em>one-time</em><br>access code</h1>
+
+    <p class="body-text">
+      Dear Valued Guest,<br><br>
+      We received a request to verify your identity for your Keanu Residences account.
+      Please use the code below to complete your verification. This code is
+      strictly confidential and intended for your use only.
+    </p>
+
+    <!-- OTP -->
+    <div class="otp-container">
+      <p class="otp-label">Your verification code</p>
+      <div class="otp-box">
+        <div class="otp-code">123456</div>
+      </div>
+      <p class="otp-expiry">This code expires in <strong>2 minutes</strong></p>
+    </div>
+
+    <div class="notice">
+      <p>
+        <strong>Did not request this?</strong> If you did not initiate this request,
+        please disregard this email and ensure your account password remains secure.
+        Contact our concierge team immediately at
+        <a href="mailto:security@keanuresidences.com" style="color:#b4945a;">security@keanuresidences.com</a>.
+      </p>
+    </div>
+
+    <p class="body-text" style="margin-bottom: 0;">
+      For any assistance, our dedicated concierge team is available around the clock
+      to ensure your experience with Keanu Residences remains seamless and exceptional.
+    </p>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-divider"></div>
+    <p class="footer-brand">Keanu Residences</p>
+    <p class="footer-text">
+      123 Beachfront Drive, Seminyak, Bali — Indonesia<br>
+      <a href="mailto:hello@keanuresidences.com">hello@keanuresidences.com</a> &nbsp;·&nbsp;
+      <a href="tel:+62361000000">+62 361 000 000</a>
+    </p>
+    <div class="footer-links">
+      <a href="https://sales.keanubali.com/privacy">Privacy Policy &amp; Terms</a>
+      <a href="#">Unsubscribe</a>
+    </div>
+    <p class="footer-text" style="margin-top: 16px; font-size: 10px; color: #4a4540;">
+      © 2026 Keanu Residences. All rights reserved.
+    </p>
+  </div>
+
+</div>
+
+</body>
+</html>

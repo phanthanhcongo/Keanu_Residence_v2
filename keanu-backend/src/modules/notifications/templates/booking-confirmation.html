@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{> head}}
+  <title>Keanu Residences - Reservation Confirmed</title>
+  <style>
+    .hero { background-color: #faf7f2; padding: 48px 48px 36px; text-align: center; }
+    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 300; color: #1a1814; letter-spacing: 0.04em; line-height: 1.15; margin-top: 4px; }
+    .hero-title em { font-style: italic; color: #b4945a; }
+    .hero-sub { font-size: 11px; letter-spacing: 0.3em; color: #b4945a; text-transform: uppercase; margin-top: 14px; }
+    .info-band { background: #ffffff; padding: 36px 48px; border-bottom: 1px solid #ede8de; }
+    .info-table { width: 100%; border-collapse: collapse; }
+    .info-table td { text-align: center; width: 33.333%; }
+    .info-table td + td { border-left: 1px solid #e8e0d0; }
+    .info-item-label { font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase; color: #b4945a; margin-bottom: 6px; }
+    .info-item-value { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: #1a1814; letter-spacing: 0.04em; }
+    .body { padding: 48px 48px 40px; background-color: #faf7f2; }
+    .body-greeting { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; color: #1a1814; margin-bottom: 16px; }
+    .body-text { font-size: 14px; line-height: 1.85; color: #5a5550; margin-bottom: 36px; }
+    .id-container { text-align: center; margin: 8px 0 40px; }
+    .id-label { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: #9a8f80; margin-bottom: 12px; }
+    .id-box { display: inline-block; border: 1px solid #ddd0c8; background: #fff; padding: 16px 56px; }
+    .id-code { font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 400; letter-spacing: 0.2em; color: #1a1814; }
+    .section-label { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: #b4945a; margin-bottom: 16px; }
+    .details-table { width: 100%; border-collapse: collapse; margin-bottom: 40px; }
+    .details-table tr { border-bottom: 1px solid #ede8de; }
+    .details-table tr:last-child { border-bottom: none; }
+    .details-table td { padding: 13px 0; font-size: 13px; }
+    .details-table td.lbl { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #9a8f80; width: 42%; }
+    .details-table td.val { color: #1a1814; text-align: right; font-weight: 400; }
+    .details-table tr.total-row td { padding-top: 20px; font-weight: 500; color: #1a1814; border-top: 1px solid #d4c4a0; }
+    .notice { border-left: 2px solid #b4945a; padding: 16px 20px; background: rgba(180,148,90,0.06); margin-bottom: 36px; }
+    .notice p { font-size: 13px; line-height: 1.75; color: #6a6358; }
+    .notice strong { color: #1a1814; font-weight: 500; }
+    .cta-wrap { margin-bottom: 40px; }
+  </style>
+</head>
+<body>
+<div class="email-wrapper">
+  {{> header}}
+  <div class="info-band">
+    <table role="presentation" class="info-table" cellpadding="0" cellspacing="0" border="0">
+      <tr>
+        <td>
+          <p class="info-item-label">Property</p>
+          <p class="info-item-value">{{villaName}}</p>
+        </td>
+        <td>
+          <p class="info-item-label">Confirmed</p>
+          <p class="info-item-value">{{reservationDate}}</p>
+        </td>
+        <td>
+          <p class="info-item-label">Total Paid</p>
+          <p class="info-item-value">{{totalAmount}}</p>
+        </td>
+      </tr>
+    </table>
+  </div>
+  <div class="body">
+    <p class="body-greeting">Dear {{firstName}},</p>
+    <p class="body-text">
+      We are delighted to confirm your reservation at Keanu Residences.
+      Your private paradise in Bali has been secured. Our private advisor
+      will reach out within 48 hours to walk you through
+      the next steps toward ownership.
+    </p>
+    <div class="id-container">
+      <p class="id-label">Reservation ID</p>
+      <div class="id-box">
+        <div class="id-code">{{bookingId}}</div>
+      </div>
+    </div>
+    <p class="section-label">Booking Details</p>
+    <table class="details-table">
+      <tr>
+        <td class="lbl">Property</td>
+        <td class="val">{{villaName}}</td>
+      </tr>
+      <tr>
+        <td class="lbl">Location</td>
+        <td class="val">Keramas, Bali</td>
+      </tr>
+      <tr>
+        <td class="lbl">Confirmed Date</td>
+        <td class="val">{{reservationDate}}</td>
+      </tr>
+      <tr class="total-row">
+        <td class="lbl">Total Amount Paid</td>
+        <td class="val">{{totalAmount}}</td>
+      </tr>
+    </table>
+    <div class="notice">
+      <p>
+        <strong>What's next?</strong> Our private advisor will contact you
+        within 48 hours to schedule your onboarding call &mdash; covering contracts,
+        payment milestones, and arrival arrangements.
+      </p>
+    </div>
+    <p class="body-text" style="margin-bottom: 0;">
+      We look forward to welcoming you to Keanu Residences. Our private advisor
+      is available around the clock for any questions or assistance.
+    </p>
+  </div>
+  {{> footer}}
+</div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+# Server config
+PORT=4000
+NODE_ENV=development
+
+# Database
+DATABASE_URL="postgresql://postgres:1234567@postgres:5432/keanu_db?schema=public"
+DB_HOST=postgres
+DB_PORT=5432
+DB_USER=postgres
+DB_PASSWORD=1234567
+DB_NAME=keanu_db
+# Redis
+REDIS_URL="redis://redis:6379"
+
+# JWT
+JWT_SECRET="your_jwt_secret_key_here"
+JWT_EXPIRES_IN="30m"
+
+# OTP
+OTP_EXPIRY=600000
+OTP_MAX_ATTEMPTS=3
+
+
+# Payment
+
+STRIPE_SECRET_KEY="sk_test_your_secret_key_here"
+STRIPE_WEBHOOK_SECRET="whsec_your_webhook_secret_here"
+PAYSTACK_SECRET_KEY="your_paystack_secret_key"
+
+# Email
+SMTP_HOST="smtp.gmail.com"
+SMTP_PORT=587
+SMTP_USER="your_email@gmail.com"
+SMTP_PASS="your_email_password"
+SMTP_FROM="noreply@mail.nyalavillas.com"
+
+# SMS
+SMS_API_KEY="your_sms_api_key"
+SMS_API_URL="your_sms_api_url"
+
+
+PRISMA_CLIENT_ENGINE_TYPE=binary
+
+PRISMA_CLIENT_ENGINE_TYPE=binary
+
+# JWT cho Access Token
+JWT_ACCESS_SECRET=super-access-secret-123   
+JWT_ACCESS_EXPIRES_IN=15m
+
+# JWT cho Refresh Token
+JWT_REFRESH_SECRET=super-refresh-secret-456
+JWT_REFRESH_EXPIRES_IN=30m   # 30 minutes
+
+
+# Set to 'false' to bypass GHL and send emails directly via MailHog (for local dev/testing)
+GHL_EMAIL_ENABLED=true
+GHL_API_KEY=pit-9c85e54d-ecb5-4f4a-911a-3c4463249ed4
+GHL_LOCATION_ID=em9o99QcCf22tqrnNKcS
+GHL_DEFAULT_FROM_EMAIL=Residences@keanubali.com
+
+GHL_CLIENT_ID=691fde7770a33e9d915a19a0-mmkf0m5e
+GHL_CLIENT_SECRET=60fe08a1-2c3a-4456-866e-47a3ea4172ef
+GHL_REDIRECT_URI=http://localhost:4000/api/v1/oauth/callback
+APP_URL=http://localhost:4000/api
+FRONTEND_URL=http://localhost:3000
+ENCRYPTION_KEY=9f3a0df29832a11fba444381c9eff8292cd168e94b633a2b73e23d1a0e332d1e
+
+# Consultant
+CONSULTANT_CALENDAR_LINK=https://connect.keanuresidences.com/calendar
+CONSULTANT_NAME=Keanu Team
+
+ECOMMERCE_PUBLIC_URL=http://localhost:3000
+
+SMTP_FROM=Keanu Bali <Residences@keanubali.com>
+
+# Cloudinary config (For image storage)
+CLOUDINARY_CLOUD_NAME=drcyxvlcd
+CLOUDINARY_API_KEY=559155287429149
+CLOUDINARY_API_SECRET=OyIQC2H2qTBKqlwcqFCPFuHffIU

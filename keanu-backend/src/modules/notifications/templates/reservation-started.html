@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{> head}}
+  <title>Keanu Residences - Reservation Started</title>
+  <style>
+    .body { padding: 48px; background: #faf7f2; }
+    .body-text { font-size: 14px; line-height: 1.85; color: #5a5550; margin-bottom: 36px; }
+    .section-label { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: #b4945a; margin-bottom: 20px; }
+    .hero-banner { background-color: #faf7f2; padding: 48px 48px 36px; text-align: center; }
+    .hero-title { font-family:'Cormorant Garamond',serif; font-size:38px; font-weight:300; color:#1a1814; line-height:1.15; margin-top:4px; }
+    .hero-title em { font-style:italic; color:#b4945a; }
+    .hero-sub { font-family:'Inter', sans-serif; font-size:11px; letter-spacing:0.3em; color:#b4945a; text-transform:uppercase; margin-top:14px; }
+    .info-band-table { width: 100%; border-collapse: collapse; background-color:#ffffff; border-bottom:1px solid #ede8de; }
+    .info-band-cell { padding:32px 16px; text-align: center; border-right:1px solid #e8e0d0; }
+    .info-band-cell:last-child { border-right: none; }
+    .info-label { font-family:'Inter', sans-serif; font-size:9px; letter-spacing:0.28em; text-transform:uppercase; color:#b4945a; margin-bottom:6px; }
+    .info-value { font-family:'Cormorant Garamond',serif; font-size:18px; color:#1a1814; }
+    .countdown-table { width: 100%; border-collapse: collapse; background-color:#ffffff; }
+    .countdown-cell { padding:36px 48px; text-align: center; border-bottom:1px solid #ede8de; }
+    .countdown-timer { font-family:'Cormorant Garamond',serif; font-size:52px; font-weight:300; color:#b4945a; margin-bottom:16px; letter-spacing:0.04em; }
+    .countdown-label { font-family:'Inter', sans-serif; font-size:10px; letter-spacing:0.3em; color:#9a8f80; text-transform:uppercase; }
+    .notice-box { border-left:2px solid #b4945a; padding:16px 20px; background:rgba(180,148,90,0.06); margin-bottom:36px; }
+  </style>
+</head>
+<body>
+<div class="email-wrapper">
+  {{> header}}
+  <table class="info-band-table">
+    <tr>
+      <td class="info-band-cell" width="33%">
+        <p class="info-label">Property</p>
+        <p class="info-value">{{unitName}}</p>
+      </td>
+      <td class="info-band-cell" width="33%">
+        <p class="info-label">Hold Expires In</p>
+        <p class="info-value" style="color:#b4945a;">10 Minutes</p>
+      </td>
+      <td class="info-band-cell" width="33%">
+        <p class="info-label">Status</p>
+        <p class="info-value" style="font-size:13px; letter-spacing:0.12em;">Pending</p>
+      </td>
+    </tr>
+  </table>
+  <div class="body">
+    <p class="body-greeting" style="font-family:'Cormorant Garamond',serif; font-size:22px; margin-bottom:16px;">{{greeting}}</p>
+    <p class="body-text">
+      We noticed you've started the reservation process for <strong>{{unitName}}</strong>.
+      To ensure this exceptional residence remains yours, please complete the final steps
+      before the temporary hold expires.
+    </p>
+    <table class="countdown-table">
+      <tr>
+        <td class="countdown-cell">
+          <div class="countdown-timer">10:00</div>
+          <p class="countdown-label">Minutes Remaining</p>
+        </td>
+      </tr>
+    </table>
+    <div class="notice-box" style="margin-top: 36px;">
+      <p style="font-size:13px; line-height:1.75; color:#6a6358;">
+        <strong>Important:</strong> After 10 minutes, the temporary hold on
+        {{unitName}} will be released and it will become available to other
+        interested guests in our network.
+      </p>
+    </div>
+    <div class="cta-wrap" style="text-align: center; margin-bottom: 40px;">
+      <a href="{{reservationLink}}" class="btn-primary"
+         style="display:inline-block; min-width:280px; padding:16px 36px; background-color:#1a1814; color:#f0e8d6; text-decoration:none; font-family:'Inter',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.22em; text-transform:uppercase; text-align:center; mso-padding-alt:0;">
+        Resume Reservation
+      </a>
+    </div>
+    <p class="body-text" style="margin-bottom: 0;">
+      If you need immediate assistance, our private advisor is available via
+      WhatsApp to guide you through the process.
+    </p>
+  </div>
+  {{> footer}}
+</div>
+</body>
+</html>

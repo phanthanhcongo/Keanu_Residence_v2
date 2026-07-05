@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{> head}}
+  <title>Keanu Residences - Welcome</title>
+  <style>
+    .body { padding: 48px; background-color: #faf7f2; }
+    .greeting { font-family: 'Cormorant Garamond', serif; font-size: 13px; font-weight: 400; letter-spacing: 0.25em; color: #b4945a; text-transform: uppercase; margin-bottom: 20px; }
+    .body-text { font-size: 15px; line-height: 1.8; color: #5a5550; margin-bottom: 24px; }
+    .notice { border-left: 2px solid #b4945a; padding: 16px 20px; background: rgba(180,148,90,0.06); margin: 24px 0 36px; }
+    .notice p { font-size: 13px; line-height: 1.7; color: #6a6358; }
+    .notice strong { color: #1a1814; font-weight: 500; }
+    .cta-wrap { text-align: center; margin-bottom: 8px; }
+    .btn-primary { display: inline-block; min-width: 280px; padding: 16px 28px; background: #1a1814; color: #f0e8d6 !important; text-decoration: none; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="email-wrapper">
+    {{> header}}
+
+    <div class="body">
+      <p class="greeting">{{#if userName}}Hello {{userName}},{{else}}Hello,{{/if}}</p>
+      <p class="body-text">
+        Your Private Access is Confirmed
+      </p>
+      <p class="body-text">
+        Your account has been verified. You now have access to the Keanu private release platform, where you can review the estate, explore residence types, and shortlist preferred residences.
+      </p>
+      <p class="body-text">
+        The platform is designed to support private review before selection opens, with access to the masterplan, residence information, project materials, and advisory support.
+      </p>
+
+      <div class="notice">
+        <p>
+          <strong>Next step:</strong> Review the masterplan and explore the residences available for private introduction.
+        </p>
+      </div>
+
+      <div class="cta-wrap">
+        <a href="{{frontendUrl}}/explore"
+           style="display:inline-block; min-width:280px; padding:16px 36px; background-color:#1a1814; color:#f0e8d6; text-decoration:none; font-family:'Inter',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.22em; text-transform:uppercase; text-align:center; mso-padding-alt:0;">
+          EXPLORE THE RESIDENCES
+        </a>
+      </div>
+      <p class="body-text" style="font-size: 12px; color: #9a8f80; margin-top: 40px; margin-bottom: 0;">
+        All enquiries are handled privately by the Keanu advisory team.
+      </p>
+    </div>
+
+    {{> footer}}
+  </div>
+</body>
+</html>
+

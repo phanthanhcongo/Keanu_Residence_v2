@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{> head}}
+  <title>Keanu Residences - Shortlist Alert</title>
+  <style>
+    .hero { background-color: #faf7f2; padding: 48px 48px 36px; text-align: center; }
+    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 300; color: #1a1814; letter-spacing: 0.04em; line-height: 1.15; margin-top: 4px; }
+    .hero-title em { font-style: italic; color: #b4945a; }
+    .hero-sub { font-size: 11px; letter-spacing: 0.3em; color: #b4945a; text-transform: uppercase; margin-top: 14px; font-family: 'Inter', sans-serif; }
+    .info-band { background: #ffffff; border-bottom: 1px solid #ede8de; }
+    .info-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .info-cell { width: 33.333%; text-align: center; vertical-align: middle; padding: 28px 14px; }
+    .info-cell + .info-cell { border-left: 1px solid #e8e0d0; }
+    .info-label { font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase; color: #b4945a; margin-bottom: 6px; font-family: 'Inter', sans-serif; }
+    .info-value { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: #1a1814; letter-spacing: 0.04em; }
+    .body { padding: 48px 48px 40px; background: #faf7f2; }
+    .body-greeting { font-family: 'Cormorant Garamond', serif; font-size: 22px; margin-bottom: 16px; color: #1a1814; }
+    .body-text { font-size: 14px; line-height: 1.85; color: #5a5550; margin-bottom: 30px; }
+    .unit-container { text-align: center; margin: 8px 0 36px; }
+    .unit-label { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: #9a8f80; margin-bottom: 12px; font-family: 'Inter', sans-serif; }
+    .unit-box { display: inline-block; border: 1px solid #ddd0c8; background: #fff; padding: 16px 56px; }
+    .unit-number { font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 400; letter-spacing: 0.2em; color: #1a1814; }
+    .unit-type { font-family: 'Cormorant Garamond', serif; font-size: 13px; font-weight: 400; letter-spacing: 0.1em; color: #b4945a; text-transform: uppercase; margin-top: 4px; }
+    .notice { border-left: 2px solid #b4945a; padding: 16px 20px; background: rgba(180,148,90,0.06); margin-bottom: 32px; }
+    .notice p { font-size: 13px; line-height: 1.75; color: #6a6358; }
+    .notice strong { color: #1a1814; font-weight: 500; }
+    .cta-wrap { text-align: center; margin-bottom: 8px; }
+    .btn-primary { display: inline-block; min-width: 280px; padding: 16px 28px; background: #1a1814; color: #f0e8d6 !important; text-decoration: none; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; text-align: center; }
+    .btn-secondary { display: inline-block; min-width: 280px; padding: 15px 28px; border: 1px solid #d4c4a0; background: transparent; color: #1a1814 !important; text-decoration: none; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; text-align: center; margin-top: 10px; }
+  </style>
+</head>
+<body>
+<div class="email-wrapper">
+  {{> header}}
+  <div class="info-band">
+    <table role="presentation" class="info-table" cellpadding="0" cellspacing="0" border="0">
+      <tr>
+        <td class="info-cell">
+          <p class="info-label">Residence</p>
+          <p class="info-value">Residence {{unitNumber}}</p>
+        </td>
+        <td class="info-cell">
+          <p class="info-label">Type</p>
+          <p class="info-value">{{unitType}}</p>
+        </td>
+        <td class="info-cell">
+          <p class="info-label">Status</p>
+          <p class="info-value" style="color:#a05050;">Reserved</p>
+        </td>
+      </tr>
+    </table>
+  </div>
+  <div class="body">
+    <p class="body-greeting">{{greeting}}</p>
+    <p class="body-text">
+      A residence you shortlisted at <strong>{{projectName}}</strong> has just been
+      reserved by another buyer. It is no longer available for purchase, but
+      we still have a limited number of exceptional residences remaining.
+    </p>
+
+    <div class="unit-container">
+      <p class="unit-label">Reserved Residence</p>
+      <div class="unit-box">
+        <div class="unit-number">Residence {{unitNumber}}</div>
+        <div class="unit-type">{{unitType}}</div>
+      </div>
+    </div>
+
+    <div class="notice">
+      <p>
+        <strong>Don't miss out.</strong> Premium residences at {{projectName}} move quickly.
+        Other residences in your shortlist may follow soon &mdash; we recommend reviewing your
+        remaining options and securing your choice today.
+      </p>
+    </div>
+
+    <div class="cta-wrap">
+      <a href="{{frontendUrl}}/explore"
+         style="display:inline-block; width:280px; padding:16px 36px; background-color:#1a1814; color:#f0e8d6; text-decoration:none; font-family:'Inter',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.22em; text-transform:uppercase; text-align:center; mso-padding-alt:0; margin-bottom:12px; box-sizing:border-box;">
+        View Available Residences
+      </a>
+      <br>
+      <a href="{{whatsappUrl}}"
+         style="display:inline-block; width:280px; padding:16px 36px; background-color:transparent; color:#1a1814; text-decoration:none; border:1px solid #d4c4a0; font-family:'Inter',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.22em; text-transform:uppercase; text-align:center; mso-padding-alt:0; box-sizing:border-box;">
+         Contact Us on WhatsApp
+       </a>
+    </div>
+
+    <p class="body-text" style="margin-top: 30px; margin-bottom: 0;">
+      Our private advisor is available around the clock to guide you through
+      the remaining collection and help you secure your Keanu Residence.
+    </p>
+  </div>
+  {{> footer}}
+</div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{> head}}
+  <title>Keanu Residences - Deposit Received</title>
+  <style>
+    .hero { background-color: #faf7f2; padding: 48px 48px 36px; text-align: center; }
+    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 300; color: #1a1814; letter-spacing: 0.04em; line-height: 1.15; margin-top: 4px; }
+    .hero-title em { font-style: italic; color: #b4945a; }
+    .hero-sub { font-size: 11px; letter-spacing: 0.3em; color: #b4945a; text-transform: uppercase; margin-top: 14px; }
+    .info-band { background: #ffffff; border-bottom: 1px solid #ede8de; }
+    .info-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .info-cell { width: 33.333%; text-align: center; vertical-align: middle; padding: 28px 14px; }
+    .info-cell + .info-cell { border-left: 1px solid #e8e0d0; }
+    .info-label { font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase; color: #b4945a; margin-bottom: 6px; }
+    .info-value { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 500; color: #1a1814; letter-spacing: 0.03em; }
+    .body { padding: 44px 48px 40px; background-color: #faf7f2; }
+    .body-greeting { font-family: 'Cormorant Garamond', serif; font-size: 34px; line-height: 1.2; color: #1a1814; margin-bottom: 18px; }
+    .body-text { font-size: 15px; line-height: 1.85; color: #5a5550; margin-bottom: 30px; }
+    .onboarding-box { border-left: 3px solid #b4945a; background: #f2eee7; padding: 24px 24px 16px; margin-bottom: 30px; }
+    .onboarding-title { font-size: 15px; font-weight: 500; color: #1a1814; margin-bottom: 12px; line-height: 1.7; }
+    .onboarding-list { margin: 0; padding: 0 0 0 20px; color: #66605a; font-size: 14px; line-height: 1.8; }
+    .onboarding-list li { margin-bottom: 8px; }
+    .deadline { font-size: 14px; line-height: 1.75; color: #6a6358; background: rgba(180,148,90,0.08); border-left: 2px solid #b4945a; padding: 14px 16px; margin-bottom: 30px; }
+    .support-card { background: #f2eee7; border: 1px solid #e8e0d0; padding: 20px; margin-bottom: 10px; }
+    .support-title { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: #b4945a; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+<div class="email-wrapper">
+  {{> header}}
+  <div class="info-band">
+    <table role="presentation" class="info-table">
+      <tr>
+        <td class="info-cell">
+          <p class="info-label">Residence</p>
+          <p class="info-value">{{unitName}}</p>
+        </td>
+        <td class="info-cell">
+          <p class="info-label">Status</p>
+          <p class="info-value" style="color:#b4945a;">Reserved</p>
+        </td>
+        <td class="info-cell">
+          <p class="info-label">Consultant</p>
+          <p class="info-value">Keanu Team</p>
+        </td>
+      </tr>
+    </table>
+  </div>
+  <div class="body">
+    <h2 class="body-greeting">{{greeting}}</h2>
+    <p class="body-text">
+      Congratulations! We have successfully received your reservation deposit for
+      <strong>{{unitName}}</strong>. Your property has been officially removed from
+      the market and held exclusively for you.
+    </p>
+    <div class="onboarding-box">
+      <p class="onboarding-title">Your Onboarding Roadmap:</p>
+      <ul class="onboarding-list">
+        <li>Scheduled 1-on-1 Advisory Call</li>
+        <li>Drafting of Purchase Agreements</li>
+        <li>Confirmation of Payment Milestones</li>
+        <li>Introduction to your Private Advisor</li>
+      </ul>
+    </div>
+    <div class="cta-wrap" style="text-align: center; margin-bottom: 30px;">
+      <a href="https://api.whatsapp.com/send/?phone=6281190010008&text&type=phone_number&app_absent=0"
+         style="display:inline-block; min-width:280px; padding:16px 36px; background-color:#1a1814; color:#f0e8d6; text-decoration:none; font-family:'Inter',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.22em; text-transform:uppercase; text-align:center; mso-padding-alt:0;">
+        Schedule Advisory Call
+      </a>
+    </div>
+    <div class="deadline">
+      <p>
+        <strong>Next Step:</strong> Please schedule your advisory call within
+        <strong>48 hours</strong> to ensure the seamless transition of ownership
+        and documentation processing.
+      </p>
+    </div>
+    <div class="support-card">
+      <p class="support-title">Direct Advisor Support</p>
+      <p class="support-text" style="margin-bottom:0;">
+        Prefer an immediate response? Connect with us directly on
+        <a href="{{whatsappLink}}" style="color:#b4945a !important; text-decoration:none;">WhatsApp</a> or reply to this email.
+      </p>
+    </div>
+  </div>
+  {{> footer}}
+</div>
+</body>
+</html>

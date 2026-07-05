@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{> head}}
+  <title>Keanu Residences - Payment Reminder</title>
+  <style>
+    .hero { background-color: #faf7f2; padding: 48px 48px 36px; text-align: center; }
+    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 300; color: #1a1814; margin-top: 4px; }
+    .hero-title em { color: #b4945a; font-style: italic; }
+    .hero-sub { font-size: 11px; letter-spacing: .3em; color: #b4945a; margin-top: 12px; text-transform: uppercase; }
+    .body { padding: 48px; background: #faf7f2; }
+    .body-greeting { font-family: 'Cormorant Garamond', serif; font-size: 22px; margin-bottom: 16px; }
+    .body-text { font-size: 14px; line-height: 1.85; color: #5a5550; margin-bottom: 36px; }
+    .payment-box { border: 1px solid #d4c4a0; background: #fff; padding: 20px; margin-bottom: 36px; text-align: center; }
+    .payment-label { font-size: 10px; letter-spacing: .25em; color: #9a8f80; text-transform: uppercase; margin-bottom: 6px; }
+    .payment-value { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; color: #1a1814; }
+    .details-table { width: 100%; border-collapse: collapse; margin-bottom: 36px; }
+    .details-table tr { border-bottom: 1px solid #ede8de; }
+    .details-table td { padding: 12px 0; font-size: 13px; }
+    .details-table td.lbl { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: #9a8f80; }
+    .details-table td.val { text-align: right; color: #1a1814; }
+  </style>
+</head>
+<body>
+<div class="email-wrapper">
+  {{> header}}
+  <div class="body">
+    <p class="body-greeting">Dear {{firstName}},</p>
+    <p class="body-text">
+      This is a friendly reminder that your next payment for <strong>{{villaName}}</strong> is due.
+      To ensure your reservation remains secure, please complete the transaction using the details below.
+    </p>
+    <div class="payment-box">
+      <p class="payment-label">Amount Due</p>
+      <p class="payment-value">{{amountDue}}</p>
+    </div>
+    <table class="details-table">
+      <tr><td class="lbl">Property</td><td class="val">{{villaName}}</td></tr>
+      <tr><td class="lbl">Reservation ID</td><td class="val">{{reservationId}}</td></tr>
+      <tr><td class="lbl">Due Date</td><td class="val" style="color:#a05050; font-weight:500;">{{dueDate}}</td></tr>
+    </table>
+    <div class="cta-wrap" style="text-align: center; margin-bottom: 40px;">
+      <a href="{{paymentUrl}}"
+         style="display:inline-block; min-width:280px; padding:16px 36px; background-color:#1a1814; color:#f0e8d6; text-decoration:none; font-family:'Inter',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.22em; text-transform:uppercase; text-align:center; mso-padding-alt:0;">
+        Complete Payment Now
+      </a>
+    </div>
+    <p class="body-text" style="margin-bottom: 0;">
+      Our private advisor is available to assist you with any questions regarding your payment or the ownership transition.
+    </p>
+  </div>
+  {{> footer}}
+</div>
+</body>
+</html>

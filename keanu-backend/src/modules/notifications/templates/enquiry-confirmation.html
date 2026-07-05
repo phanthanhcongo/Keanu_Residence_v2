@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{> head}}
+  <title>Keanu Residences - Enquiry Received</title>
+  <style>
+    .hero { background-color: #faf7f2; padding: 48px 48px 36px; text-align: center; }
+    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 300; color: #1a1814; letter-spacing: 0.04em; line-height: 1.15; margin-top: 4px; }
+    .hero-title em { font-style: italic; color: #b4945a; }
+    .hero-sub { font-size: 11px; letter-spacing: 0.3em; color: #b4945a; text-transform: uppercase; margin-top: 14px; font-family: 'Inter', sans-serif; }
+    .info-band { background: #ffffff; padding: 36px 48px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ede8de; }
+    .info-item { text-align: center; flex: 1; }
+    .info-item + .info-item { border-left: 1px solid #e8e0d0; }
+    .info-item-label { font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase; color: #b4945a; margin-bottom: 6px; font-family: 'Inter', sans-serif; }
+    .info-item-value { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: #1a1814; letter-spacing: 0.04em; }
+    .body { padding: 48px 48px 40px; background-color: #faf7f2; }
+    .body-greeting { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; color: #1a1814; margin-bottom: 16px; }
+    .body-text { font-size: 14px; line-height: 1.85; color: #5a5550; margin-bottom: 36px; }
+    .section-title { font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: #b4945a; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid #ede8de; font-family: 'Inter', sans-serif; }
+    .details-table { width: 100%; border-collapse: collapse; margin-bottom: 32px; }
+    .details-table tr { border-bottom: 1px solid #ede8de; }
+    .details-table td { padding: 13px 0; vertical-align: middle; }
+    .details-table td:first-child { font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: #9a8f80; width: 38%; font-family: 'Inter', sans-serif; }
+    .details-table td:last-child { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: #1a1814; text-align: right; }
+    .message-box { background: #fff; border: 1px solid #ede8de; border-left: 3px solid #b4945a; padding: 20px 24px; margin-bottom: 32px; }
+    .message-label { font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase; color: #b4945a; margin-bottom: 10px; font-family: 'Inter', sans-serif; }
+    .message-text { font-size: 14px; line-height: 1.8; color: #5a5550; font-style: italic; }
+    .steps { margin-bottom: 36px; }
+    .step-row { display: flex; align-items: flex-start; gap: 16px; padding: 14px 0; border-bottom: 1px solid #ede8de; }
+    .step-num { width: 28px; height: 28px; flex-shrink: 0; border: 1px solid #b4945a; border-radius: 50%; display: inline-block; text-align: center; line-height: 28px; font-family: 'Cormorant Garamond', serif; font-size: 13px; color: #b4945a; }
+    .step-text { font-size: 13px; line-height: 1.7; color: #5a5550; padding-top: 4px; }
+    .step-text strong { color: #1a1814; font-weight: 400; font-family: 'Cormorant Garamond', serif; font-size: 15px; display: block; margin-bottom: 2px; }
+  </style>
+</head>
+<body>
+<div class="email-wrapper">
+  {{> header}}
+  <div class="info-band">
+    <div class="info-item">
+      <div class="info-item-label">Inquiry</div>
+      <div class="info-item-value">{{inquiryType}}</div>
+    </div>
+    <div class="info-item">
+      <div class="info-item-label">Status</div>
+      <div class="info-item-value" style="color:#b4945a;">Received</div>
+    </div>
+  </div>
+  <div class="body">
+    <p class="body-greeting">Dear {{firstName}},</p>
+    <p class="body-text">
+      Thank you for your interest in Keanu Residences. We have received your enquiry
+      and our private advisory team is currently reviewing your request.
+    </p>
+    <div class="section-title">Summary of Request</div>
+    <table class="details-table">
+      {{#if showProperty}}
+      <tr><td>Property</td><td>{{property}}</td></tr>
+      {{/if}}
+      <tr><td>Inquiry Type</td><td>{{inquiryType}}</td></tr>
+    </table>
+    {{#if message}}
+    <div class="message-box">
+      <div class="message-label">Your Message</div>
+      <div class="message-text">"{{message}}"</div>
+    </div>
+    {{/if}}
+    <div class="section-title">What Happens Next</div>
+    <div class="steps">
+      <div class="step-row">
+        <span class="step-num">1</span>
+        <div class="step-text"><strong>Review</strong> Our advisors will review your requirements and availability.</div>
+      </div>
+      <div class="step-row">
+        <span class="step-num">2</span>
+        <div class="step-text"><strong>Connect</strong> A dedicated consultant will contact you within 24 hours.</div>
+      </div>
+      <div class="step-row">
+        <span class="step-num">3</span>
+        <div class="step-text"><strong>Consult</strong> We'll provide detailed property portfolios and investment data.</div>
+      </div>
+    </div>
+    <p class="body-text" style="margin-bottom: 0; text-align: center;">
+      We look forward to sharing the Keanu Residences experience with you.
+    </p>
+  </div>
+  {{> footer}}
+</div>
+</body>
+</html>
